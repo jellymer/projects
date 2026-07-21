@@ -1,0 +1,1 @@
+export type StockStatus = "Good" | "Out-of-Stock" | "Critical" | "Expired" ;

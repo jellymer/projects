@@ -1,0 +1,89 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono, Inter, Lora } from "next/font/google";
+import "../../globals.css";
+import { cn } from "@/lib/utils";
+import { AppSidebar } from "../../../components/custom/admin-sidebar/app-sidebar";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+
+import { Separator } from "@/components/ui/separator";
+
+import {
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
+import { AuthProvider } from "@/context/auth";
+
+const loraHeading = Lora({subsets:['latin'],variable:'--font-heading'});
+const inter = Inter({subsets:['latin'],variable:'--font-sans'});
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+export const metadata: Metadata = {
+  title: "NiQ Admin Dashboard",
+  description: "NiQ Store Admin Mode",
+};
+
+export default function AdminLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable, loraHeading.variable)}
+    >
+      <body className="min-h-full flex flex-col">
+        <main>
+            <SidebarProvider>
+            <AppSidebar />
+              <SidebarInset>
+                <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+                  <SidebarTrigger className="-ml-1" />
+                  <Separator
+                    orientation="vertical"
+                    className="mr-2 data-[orientation=vertical]:h-4"
+                  />
+                  {/* Main Dashboard BreadCrumb*/}
+                  <Breadcrumb>
+                    <BreadcrumbList>
+                      <BreadcrumbItem className="hidden md:block">
+                        <BreadcrumbLink href="#"></BreadcrumbLink>
+                      </BreadcrumbItem>Dashboard
+                      <BreadcrumbSeparator className="hidden md:block" />
+                      <BreadcrumbItem>Admin Dashboard
+                        <BreadcrumbPage></BreadcrumbPage>
+                      </BreadcrumbItem>
+                    </BreadcrumbList>
+                  </Breadcrumb>
+                </header>
+                <div className="flex flex-1 flex-col gap-4 p-4">
+                  <div className="grid auto-rows-min gap-4 md:grid-cols-3">
+                    <div className="aspect-video rounded-xl bg-muted/50" />
+                    <div className="aspect-video rounded-xl bg-muted/50" />
+                    <div className="aspect-video rounded-xl bg-muted/50" />
+                  </div>
+                  <div className="min-h-screen flex-1 rounded-xl bg-muted/50 md:min-h-min" />
+
+                  {children}
+                </div>
+              </SidebarInset>
+          </SidebarProvider>
+        </main>
+      </body>
+    </html>
+  );
+}

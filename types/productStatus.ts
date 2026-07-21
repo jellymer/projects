@@ -1,0 +1,1 @@
+export type ProductStatus = "Pending" | "Available" | "Withdrawn" | "Discontinued" ;
