@@ -1,0 +1,1 @@
+export type PaymentStatus = "Paid" | "Pending" | "Unpaid" | "Refunded" | "Failed";

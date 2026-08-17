@@ -1,0 +1,1 @@
+export type PaymentMethod = "Cash on Delivery" | "GCash" | "Maya" | "QR Ph";

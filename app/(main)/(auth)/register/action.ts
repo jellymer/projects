@@ -1,6 +1,9 @@
 "use server"
-import { auth } from "@/firebase/server";
+import { auth, firestore, } from "@/firebase/server";
 import { registerUserSchema } from "@/validation/registerUser";
+import { FieldValue } from "firebase-admin/firestore";
+import { UserRecord } from "firebase-admin/auth";
+import { UserInfo } from "@/types/userInfo";
 
 export const registerUser = async (data: {
     name:string;
@@ -17,11 +20,37 @@ export const registerUser = async (data: {
         }
     }
     try{
-        await auth.createUser({
+        const userRecord: UserRecord = await auth.createUser({
             displayName: data.name,
             email: data.email,
             password: data.password,
-        })
+        });
+
+        const userData: Omit<UserInfo, "createdAt" | "updatedAt"> & {
+            createdAt: FieldValue;
+            updatedAt: FieldValue;
+        } = {
+            uid: userRecord.uid,
+            name: data.name,
+            email: data.email,
+            address1: "",
+            address2: "",
+            city: "",
+            postCode: "",
+            createdAt: FieldValue.serverTimestamp(),
+            updatedAt: FieldValue.serverTimestamp(),
+        };
+
+    await firestore
+      .collection("userInfo")
+      .doc(userRecord.uid)
+      .set(userData);
+
+    return {
+      error: false,
+      message: "User registered successfully",
+    };
+
     }catch(e : any){
         return {
             error: true,

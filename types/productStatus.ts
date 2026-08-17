@@ -1,1 +1,1 @@
-export type ProductStatus = "Pending" | "Available" | "Withdrawn" | "Discontinued" ;
+export type ProductStatus = "Active" | "Inactive" | "Archived";

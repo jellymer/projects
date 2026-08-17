@@ -5,6 +5,31 @@ import { useRender } from "@base-ui/react/use-render"
 import { cn } from "@/lib/utils"
 import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
+const Breadcrumbs = ({items}:{
+  items:{
+    href?:string;
+    label:string;
+  }[]
+}) =>{
+  return(
+    <Breadcrumb>
+      <BreadcrumbList>
+        {items.map((item, i) =>(
+          <React.Fragment key={i}>
+              <BreadcrumbItem>
+              {!!item.href && <BreadcrumbLink href={item.href}>{item.label}</BreadcrumbLink>}
+              {!item.href &&<BreadcrumbPage>{item.label}</BreadcrumbPage>}
+            </BreadcrumbItem>
+            {i < items.length -1 && <BreadcrumbSeparator/>}
+          </React.Fragment>          
+        ))}
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+};
+
+Breadcrumbs.displayName = "Breadcrumbs";
+
 function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav
@@ -15,6 +40,7 @@ function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
     />
   )
 }
+
 
 function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
   return (
@@ -122,4 +148,5 @@ export {
   BreadcrumbPage,
   BreadcrumbSeparator,
   BreadcrumbEllipsis,
+  Breadcrumbs,
 }

@@ -1,8 +1,10 @@
 
-import FaqBlock from "@/components/custom/faqs-block";
+import FAQsBlock from "@/components/custom/customerPageParts/faqs-block";
 
 export default function FAQs() {
   return(
-    <FaqBlock/>
+    <div className="mx-auto max-w-3xl mt-5 mb-5">
+      <FAQsBlock/>
+    </div>
   );
 }

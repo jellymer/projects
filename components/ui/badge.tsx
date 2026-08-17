@@ -20,10 +20,32 @@ const badgeVariants = cva(
           "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
         link: 
           "text-primary underline-offset-4 hover:underline",
+        active: 
+          "bg-green-600 text-white border-transparent",
+        inactive: 
+          "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
         success: 
           "bg-green-600 text-white border-transparent",
         primary: 
           "bg-sky-600 text-white border-transparent",
+        warning:
+          "border-transparent bg-amber-500 text-white shadow hover:bg-amber-500/80",
+        low:
+          "border-transparent bg-yellow-500 text-white shadow hover:bg-amber-500/80",
+        info: 
+          "border-transparent bg-sky-500 text-white shadow hover:bg-sky-500/80",
+        danger:
+          "border-transparent bg-red-500 text-white shadow hover:bg-red-500/80",
+        detergent:
+          "bg-teal-500 text-white border-transparent",
+        liquid:
+          "bg-aqua-300 text-white border-transparent",
+        cleaningAgent:
+          "bg-azur-800 text-white border-transparent",
+        bar:
+          "bg-periwinkle-500 text-white border-transparent",
+        carCare:
+          "bg-denim-500 text-white border-transparent",
       },
     },
     defaultVariants: {

@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import ForgotPasswordForm from "@/components/custom/forgot-password-form"
+import ForgotPasswordForm from "@/components/custom/authentication/forgot-password-form"
 
 
 export default function ForgotPassword(){

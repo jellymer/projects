@@ -1,0 +1,1 @@
+export type OrderStatus = "Pending" | "Awaiting Payment" |"Processing" | "Delivered" | "Completed" | "Returned" | "Cancelled";

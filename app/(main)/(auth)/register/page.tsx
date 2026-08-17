@@ -1,5 +1,5 @@
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import RegisterForm from "@/components/custom/register-form";
+import RegisterForm from "@/components/custom/authentication/register-form";
 import Link from "next/link";
 
 export default function Register(){

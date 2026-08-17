@@ -1,6 +1,6 @@
 "use client"
 import { useRouter } from "next/navigation";
-import CommonLoginForm from "@/components/custom/login-form";
+import CommonLoginForm from "@/components/custom/authentication/login-form";
 
 export default function LoginForm(){
     const router = useRouter();

@@ -4,7 +4,7 @@ import { BetaAnalyticsDataClient } from '@google-analytics/data';
 const analyticsDataClient = new BetaAnalyticsDataClient({
   credentials: {
     client_email: process.env.GA_CLIENT_EMAIL,
-    private_key: process.env.GA_PRIVATE_KEY?.replace(/\\n/g, '\n'), // Fix newlines
+    private_key: process.env.GA_PRIVATE_KEY?.replace(/\\n/g, '\n'),
   },
 });
 
@@ -19,7 +19,6 @@ export async function GET() {
       metrics: [{ name: 'screenPageViews' }, { name: 'activeUsers' }],
     });
 
-    // Format rows neatly for consumption
     const reportData = response.rows?.map(row => ({
       page: row.dimensionValues?.[0]?.value,
       views: row.metricValues?.[0]?.value,

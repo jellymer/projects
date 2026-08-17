@@ -1,0 +1,1 @@
+export type ProductCategory = "Cleaning-Agent" | "Detergent" | "Liquid-Soap" | "Soap-Bar" | "Car-Care" ;
